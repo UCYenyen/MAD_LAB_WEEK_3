@@ -8,45 +8,83 @@
 import SwiftUI
 
 struct MusicPlayerView: View {
-    @State private var songProgress: Double = 0.3
+    let playlist: [Song] = [
+        Song(title: "R.L.M", artist: "MRCY", coverName: "mrcy-cover", duration: 181),
+        Song(title: "R.L.M", artist: "MRCY", coverName: "mrcy-cover", duration: 181),
+    ]
+    
+    @State private var currentIndex: Int = 0
+    @State private var currentTime: Double = 53.0
     @State private var volume: Double = 0.7
+    @State private var isPlaying: Bool = true
+    
+    func formatTime(_ time: Double) -> String {
+        let minutes = Int(time) / 60
+        let seconds = Int(time) % 60
+        return String(format: "%d:%02d", minutes, seconds)
+    }
     
     var body: some View {
         ZStack {
             Color(red: 0.4, green: 0.2, blue: 0.05).ignoresSafeArea()
             
             VStack(spacing: 35) {
-                // Album Art Placeholder
-                RoundedRectangle(cornerRadius: 15)
-                    .fill(Color.orange.opacity(0.8))
+                Image(playlist[currentIndex].coverName)
+                    .resizable()
+                    .scaledToFill()
                     .frame(width: 250, height: 250)
-                    .overlay(Text("MRCY").font(.largeTitle).bold().foregroundColor(.black))
+                    .cornerRadius(15)
                     .padding(.top, 40)
                 
                 VStack(spacing: 5) {
-                    Text("R.L.M").font(.title2).bold().foregroundColor(.white)
-                    Text("MRCY").foregroundColor(.white.opacity(0.7))
+                    Text(playlist[currentIndex].title).font(.title2).bold().foregroundColor(.white)
+                    Text(playlist[currentIndex].artist).foregroundColor(.white.opacity(0.7))
                 }
                 
-                // Song Progress
                 VStack(spacing: 5) {
-                    Slider(value: $songProgress).accentColor(.white)
+                    Slider(value: $currentTime, in: 0...playlist[currentIndex].duration)
+                        .accentColor(.white)
+                    
                     HStack {
-                        Text("0:53").font(.caption2).foregroundColor(.white.opacity(0.7))
+                        Text(formatTime(currentTime))
+                            .font(.caption2)
+                            .foregroundColor(.white.opacity(0.7))
+                        
                         Spacer()
-                        Text("-2:08").font(.caption2).foregroundColor(.white.opacity(0.7))
+                        
+                        Text("-" + formatTime(playlist[currentIndex].duration - currentTime))
+                            .font(.caption2)
+                            .foregroundColor(.white.opacity(0.7))
                     }
                 }
                 .padding(.horizontal, 30)
                 
-                // Controls
                 HStack(spacing: 40) {
-                    Image(systemName: "backward.fill").font(.title).foregroundColor(.white)
-                    Image(systemName: "pause.fill").font(.largeTitle).foregroundColor(.white)
-                    Image(systemName: "forward.fill").font(.title).foregroundColor(.white)
+                    Button(action: {
+                        currentIndex = (currentIndex - 1 + playlist.count) % playlist.count
+                        currentTime = 0
+                        isPlaying = true
+                    }) {
+                        Image(systemName: "backward.fill").font(.title).foregroundColor(.black)
+                    }
+                    
+                    Button(action: {
+                        isPlaying.toggle()
+                    }) {
+                        Image(systemName: isPlaying ? "pause.fill" : "play.fill")
+                            .font(.largeTitle)
+                            .foregroundColor(.white)
+                    }
+                    
+                    Button(action: {
+                        currentIndex = (currentIndex + 1) % playlist.count
+                        currentTime = 0
+                        isPlaying = true
+                    }) {
+                        Image(systemName: "forward.fill").font(.title).foregroundColor(.white)
+                    }
                 }
                 
-                // Volume
                 HStack {
                     Image(systemName: "speaker.fill").foregroundColor(.white)
                     Slider(value: $volume).accentColor(.white)
@@ -56,11 +94,10 @@ struct MusicPlayerView: View {
                 
                 Spacer()
                 
-                // Bottom Menu
                 HStack(spacing: 80) {
-                    Image(systemName: "message").foregroundColor(.white.opacity(0.6))
-                    Image(systemName: "airplayaudio").foregroundColor(.white)
-                    Image(systemName: "list.bullet").foregroundColor(.white.opacity(0.6))
+                    Image(systemName: "message").font(.system(size: 24)).foregroundColor(.white.opacity(0.6))
+                    Image(systemName: "airplayaudio").font(.system(size: 24)).foregroundColor(.white)
+                    Image(systemName: "list.bullet").font(.system(size: 24)).foregroundColor(.white.opacity(0.6))
                 }
                 .padding(.bottom, 20)
             }

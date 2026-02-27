@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-
 struct SignUpView: View {
     @State private var firstName = ""
     @State private var lastName = ""
@@ -33,19 +32,31 @@ struct SignUpView: View {
                 
                 Text("or").foregroundColor(.gray).font(.callout)
                 
-                HStack {
-                    TextField("First Name", text: $firstName).textFieldStyle(RoundedBorderTextFieldStyle())
-                    TextField("Last Name", text: $lastName).textFieldStyle(RoundedBorderTextFieldStyle())
+                HStack(spacing: 15) {
+                    TextField("First Name", text: $firstName)
+                        .padding()
+                        .background(Color.gray.opacity(0.1))
+                        .cornerRadius(10)
+                    
+                    TextField("Last Name", text: $lastName)
+                        .padding()
+                        .background(Color.gray.opacity(0.1))
+                        .cornerRadius(10)
                 }
                 
-                TextField("Email", text: $email).textFieldStyle(RoundedBorderTextFieldStyle())
+                TextField("Email", text: $email)
+                    .padding()
+                    .background(Color.gray.opacity(0.1))
+                    .cornerRadius(10)
                 
                 HStack {
                     SecureField("Password", text: $password)
-                    Image(systemName: "eye.slash").foregroundColor(.gray)
+                    Image(systemName: "eye")
+                        .foregroundColor(.gray)
                 }
-                .padding(10)
-                .overlay(RoundedRectangle(cornerRadius: 5).stroke(Color.gray.opacity(0.3), lineWidth: 1))
+                .padding()
+                .background(Color.gray.opacity(0.1))
+                .cornerRadius(10)
                 
                 Button(action: {}) {
                     Text("Create account")
