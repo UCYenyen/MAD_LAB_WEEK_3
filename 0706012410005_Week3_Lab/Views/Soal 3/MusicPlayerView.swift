@@ -32,7 +32,7 @@ struct MusicPlayerView: View {
                 Image(playlist[currentIndex].coverName)
                     .resizable()
                     .scaledToFill()
-                    .frame(width: 250, height: 250)
+                    .frame(width: 350, height: 350)
                     .cornerRadius(15)
                     .padding(.top, 40)
                 
